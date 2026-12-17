@@ -1,0 +1,35 @@
+*{box-sizing:border-box}
+body{background:#091d2c;color:#edf5f6;margin:0;font:16px/1.5 system-ui,sans-serif}
+header,main{max-width:1380px;margin:auto;padding:22px 4vw}
+header,.intro,.buttons,.heading,.playback{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header,.intro,.heading{justify-content:space-between}
+header{border-bottom:1px solid #2c4c5e}
+span,.caption,#source,.point small{color:#afcdd8;font:13px/1.6 monospace}
+header span{letter-spacing:.1em;margin-left:8px}
+h1,h2,p{margin:0}
+h1{font:normal clamp(2.1rem,5vw,4.5rem)/1.2 Georgia,serif;letter-spacing:-.04em}
+p{color:#bed5df}
+h2{font-size:1rem}
+button{cursor:pointer;font:600 14px system-ui;padding:11px 14px;background:#122f41;border:1px solid #436478;color:inherit;border-radius:7px}
+button:hover{background:#2a5060}
+button.gold{color:#152337;background:#ffcb78;border-color:transparent}
+button.gold:hover{background:#ffe2aa}
+button:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:3px solid #ffebbd;outline-offset:2px}
+#error{color:#ffd5b8;margin:14px 0}
+.frame{display:grid;grid-template-columns:minmax(0,3fr) minmax(255px,1fr);gap:14px;margin:26px 0 18px}
+section.map,aside{background:#0d293a;border:1px solid #28495e;border-radius:12px;padding:16px;min-width:0}
+.map{display:flex;flex-direction:column;justify-content:space-between}
+#source{color:#ffcf8e;overflow-wrap:anywhere}
+svg{display:block;width:100%;margin:14px 0}
+.caption{text-align:center;font-size:12px}
+.playback{border-top:1px solid #314e60;margin-top:15px;padding-top:16px}
+#cursor{flex:1;min-width:110px;accent-color:#ffce86}
+#list{margin-top:10px;max-height:clamp(354px,34vw,493px);overflow:auto;padding:5px}
+.point{display:block;text-align:left;border:1px solid transparent;border-bottom-color:#244556;width:100%;background:none;padding:12px;overflow-wrap:anywhere}
+.point strong,.point small{display:block}
+.point[aria-current=true]{background:#203f4d;border-color:#ffcb78;color:#ffda98}
+#clear{padding:7px 11px}
+summary{cursor:pointer}
+details p{max-width:82ch;margin-top:10px}
+@media(max-width:800px){.frame{grid-template-columns:1fr}.intro p{margin:10px 0}.playback{justify-content:space-between}#cursor{flex-basis:100%}header span{margin-left:0}#list{max-height:270px}section.map{padding:10px}}

@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Geographic Atlas · Darby Desk</title>
+<link rel="stylesheet" href="ocean.css">
+<script src="track.js" defer></script><script src="survey.js" defer></script>
+</head>
+<body>
+<header><strong>Darby Desk <span>/ GEOGRAPHIC</span></strong><span>LOCAL SESSION</span></header>
+<main>
+<section class="intro">
+<div><h1>Geographic Atlas</h1><p>Replay dated locations, one observation at a time.</p></div>
+<div class="buttons">
+<button id="demo">Try sample</button>
+<input type="file" accept=".geojson,.json" id="file" hidden>
+<button id="load">Open GeoJSON</button>
+<button id="save" class="gold">Save visible points</button>
+</div></section>
+<p id="error" role="alert"></p>
+<div class="frame">
+<section class="map" aria-label="World map and playback">
+<div class="heading"><strong id="source"></strong><span id="count"></span></div>
+<svg id="map" role="img" aria-label="Schematic world map with a gold observation trail. The ordered list gives exact coordinates." viewBox="-7 -7 734 374">
+<defs><pattern id="grid" width="60" height="60" patternUnits="userSpaceOnUse"><path d="M60 0H0V60" fill="none" stroke="#396577" stroke-width="1"/></pattern></defs>
+<!-- Hand-sketched land silhouettes only. Map coordinates are tangent to the graticule. -->
+<g transform="translate(360 180) scale(2 -2)" fill="#255360" stroke="#457888" stroke-width=".6">
+<path d="M-168 65L-160 71 -140 70 -123 72 -100 74 -88 68 -77 72 -60 57 -54 50 -66 47 -76 34 -81 25 -84 30 -94 29 -96 21 -87 22 -83 12 -77 8 -80 7 -92 15 -105 20 -116 31 -124 40 -124 49 -133 54 -142 60 -165 56 -155 63Z"/>
+<path d="M-73 78L-42 83 -18 77 -25 67 -44 60 -55 66 -59 74Z"/>
+<path d="M-80 8L-71 12 -59 8 -48 0 -35 -6 -42 -21 -52 -32 -63 -41 -65 -52 -71 -55 -75 -40 -71 -20 -81 -5Z"/>
+<path d="M-17 15L-11 28 0 35 11 37 16 31 32 31 42 12 51 12 48 3 42 -3 39 -18 33 -24 28 -33 18 -35 12 -21 13 -10 9 4 -5 5 -15 11Z"/>
+<path d="M-9 36L-10 44 -2 44 -5 49 7 54 12 57 6 59 24 71 40 66 65 70 97 77 111 72 138 72 161 69 179 66 172 60 158 52 150 58 137 51 128 40 124 39 121 31 109 20 106 10 100 16 103 2 96 12 91 22 80 7 72 20 58 25 56 17 44 12 35 30 28 38 24 39 23 36 16 43 13 45 16 38 10 44 4 43 0 39Z"/>
+<path d="M113 -23L121 -17 131 -12 139 -17 144 -11 153 -27 148 -38 137 -35 131 -31 115 -35Z M166 -46L174 -36 178 -39 172 -45Z M96 5L113 -7 105 -5Z M109 3L117 7 118 -4 111 -4Z M131 -2L149 -6 147 -10 134 -6Z M45 -25L44 -16 50 -13 49 -22Z M-6 50L-5 58 2 52Z M130 32L142 43 144 41 137 34Z M-180 -74L-143 -73 -100 -73 -62 -64 -58 -70 -40 -73 0 -71 40 -68 77 -69 104 -65 143 -67 165 -77 180 -75 180 -90 -180 -90Z"/>
+</g>
+<path d="M0 0H720V360H0Z" fill="url(#grid)" stroke="#497282"/>
+<path d="M0 180H720M360 0V360" stroke="#6294a4" stroke-dasharray="3 5"/>
+<g id="trail"></g><g id="marker"></g>
+</svg>
+<div class="caption">Schematic world • 30° grid • Straight lines show sequence only</div>
+<div class="playback">
+<button class="gold" id="play">Play</button>
+<label for="cursor">Through <strong id="date"></strong></label>
+<input type="range" min="1" value="1" max="1" id="cursor" aria-label="Last visible observation">
+</div>
+</section>
+<aside>
+<div class="heading"><h2>Observations</h2><button id="clear">Clear</button></div>
+<div id="list" role="group" aria-label="Jump to an observation"></div>
+</aside>
+</div>
+<details><summary>Data format and privacy</summary>
+<p>Choose a GeoJSON FeatureCollection with 1–1,500 two-dimensional Point features, up to 2 MiB in UTF-8. Each feature needs a date (YYYY-MM-DD) and a label in properties. Coordinates are longitude then latitude. Keep one survey per file. Equal dates stay in file order.</p>
+<p>Use Play to advance at one second per observation. Click any entry to change the visible history. The export contains the displayed prefix, including coordinates, date and label only. Keep the original file for other fields. Files stay in this tab. Nothing is uploaded.</p>
+</details>
+</main>
+</body></html>
